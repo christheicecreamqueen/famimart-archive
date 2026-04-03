@@ -1,0 +1,225 @@
+/* ── Map page layout ─────────────────────────────────────── */
+.map-page {
+  display: flex;
+  height: calc(100vh - 70px);
+  overflow: hidden;
+}
+
+/* ── Sidebar ─────────────────────────────────────────────── */
+.map-sidebar {
+  width: 340px;
+  flex-shrink: 0;
+  background: rgba(0,0,0,0.55);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-right: 1px solid rgba(255,255,255,0.1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.map-sidebar-header {
+  padding: 24px 20px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  flex-shrink: 0;
+}
+
+.map-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 8px 0 10px;
+  line-height: 1.2;
+}
+
+.map-desc {
+  font-size: .82rem;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.6;
+}
+
+/* Legend */
+.store-legend {
+  display: flex;
+  gap: 16px;
+  padding: 12px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  flex-shrink: 0;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: .75rem;
+  color: rgba(255,255,255,0.6);
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.legend-dot.flagship { background: #f59e0b; }
+.legend-dot.regular  { background: #60a5fa; }
+
+/* Store list */
+.store-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.2) transparent;
+}
+
+.store-card {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: background .15s, border-color .15s;
+}
+.store-card:hover { background: rgba(255,255,255,0.13); }
+.store-card.active { background: rgba(255,255,255,0.18); border-color: rgba(255,255,255,0.35); }
+.store-card.flagship { border-left: 3px solid #f59e0b; }
+.store-card.regular  { border-left: 3px solid #60a5fa; }
+
+.store-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.store-name {
+  font-size: .88rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.store-badge {
+  font-size: .6rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 100px;
+}
+.store-badge.flagship { background: rgba(245,158,11,0.25); color: #fcd34d; }
+.store-badge.regular  { background: rgba(96,165,250,0.2);  color: #93c5fd; }
+
+.store-english {
+  font-size: .75rem;
+  color: rgba(255,255,255,0.45);
+  margin-bottom: 5px;
+}
+
+.store-note {
+  font-size: .78rem;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.4;
+}
+
+/* Note at bottom */
+.map-note {
+  padding: 14px 20px;
+  font-size: .75rem;
+  color: rgba(255,255,255,0.45);
+  line-height: 1.6;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  flex-shrink: 0;
+}
+.map-note strong { color: rgba(255,255,255,0.7); }
+
+/* ── Map container ───────────────────────────────────────── */
+.map-container {
+  flex: 1;
+  position: relative;
+}
+
+#map {
+  width: 100%;
+  height: 100%;
+}
+
+/* ── Map pins ────────────────────────────────────────────── */
+.map-pin {
+  width: 36px;
+  height: 36px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.map-pin span {
+  transform: rotate(45deg);
+}
+
+.map-pin.flagship {
+  background: #f59e0b;
+  border: 2px solid #fff;
+}
+
+.map-pin.regular {
+  background: #3b82f6;
+  border: 2px solid #fff;
+}
+
+/* ── Leaflet popup ───────────────────────────────────────── */
+.leaflet-popup-content-wrapper {
+  border-radius: 12px !important;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2) !important;
+  border: none !important;
+}
+
+.map-popup { padding: 2px; }
+
+.popup-type {
+  font-size: .65rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  margin-bottom: 6px;
+}
+.popup-type.flagship { color: #d97706; }
+.popup-type.regular  { color: #2563eb; }
+
+.popup-name {
+  font-size: .95rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 2px;
+}
+
+.popup-english {
+  font-size: .78rem;
+  color: #666;
+  margin-bottom: 6px;
+}
+
+.popup-address {
+  font-size: .75rem;
+  color: #888;
+  margin-bottom: 8px;
+}
+
+.popup-note {
+  font-size: .8rem;
+  color: #444;
+  line-height: 1.5;
+  border-top: 1px solid #eee;
+  padding-top: 8px;
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 700px) {
+  .map-page { flex-direction: column; height: auto; }
+  .map-sidebar { width: 100%; max-height: 45vh; }
+  .map-container { height: 55vh; }
+}

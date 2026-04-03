@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Store Map — FamiMart Archive</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="map.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <div class="logo">🍦</div>
+      <div class="header-text">
+        <h1>台灣全家冰品時光機</h1>
+        <p class="subtitle">Taiwan FamilyMart Ice Cream — A Flavor Chronicle</p>
+      </div>
+      <a class="back-btn" href="index.html">← Back to Archive</a>
+    </div>
+  </header>
+
+  <!-- MAP PAGE -->
+  <div class="map-page">
+
+    <!-- SIDEBAR -->
+    <div class="map-sidebar">
+      <div class="map-sidebar-header">
+        <div class="intro-eyebrow">✦ Store Locator</div>
+        <h2 class="map-title">Find a FamiMart Near You</h2>
+        <p class="map-desc">Explore FamilyMart locations across Taiwan known for their soft-serve ice cream counters. Click any pin to see store details.</p>
+      </div>
+
+      <div class="store-legend">
+        <div class="legend-item">
+          <span class="legend-dot flagship"></span>
+          <span>Flagship / Famous Store</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-dot regular"></span>
+          <span>Regular Store</span>
+        </div>
+      </div>
+
+      <div class="store-list" id="storeList">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="map-note">
+        📍 Know a great FamiMart store with amazing ice cream?<br>
+        Share it at <strong>ch16273@gmail.com</strong>
+      </div>
+    </div>
+
+    <!-- MAP -->
+    <div class="map-container">
+      <div id="map"></div>
+    </div>
+
+  </div>
+
+  <script src="map.js"></script>
+</body>
+</html>

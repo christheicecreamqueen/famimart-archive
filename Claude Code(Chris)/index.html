@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The FamiMart Ice Cream Archive</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <div class="logo">🍦</div>
+      <div class="header-text">
+        <h1>台灣全家冰品時光機</h1>
+        <p class="subtitle">Taiwan FamilyMart Ice Cream — A Flavor Chronicle</p>
+      </div>
+      <div class="header-meta">
+        <span class="meta-count" id="metaCount">— flavors</span>
+        <span class="meta-divider">·</span>
+        <span class="meta-updated">Updated Apr 2026</span>
+        <span class="meta-divider">·</span>
+        <span class="meta-author">by Chris</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN LAYOUT -->
+  <main>
+
+    <!-- LEFT: Introduction -->
+    <div class="intro-panel" id="introPanel">
+      <div class="intro-eyebrow">✦ The Archive</div>
+      <h2 class="intro-title">The FamiMart Archive: An Ice Cream Retrospective</h2>
+      <div class="intro-body" id="introBody">
+        <p class="intro-lead">Welcome to the definitive chronicle of FamilyMart's dessert evolution. Since 2022, the "Fami-flavor" landscape has shifted from simple convenience to a series of high-profile culinary events. This project is a dedicated mission to document and review every historical launch from the FamiMart freezer and soft-serve counter.</p>
+
+        <div class="intro-why">
+          <div class="intro-why-title">Our Objective</div>
+          <p>Beginning with the pivotal shifts of 2022, I analyze each release based on textural integrity, flavor complexity, and market impact. This archive serves as both a nostalgic journey and a professional resource for settling the debate on the best drops in recent history.</p>
+        </div>
+
+        <blockquote class="intro-quote">
+          "Life is short, but the FamiMart rotation is shorter."
+        </blockquote>
+
+        <p class="intro-footer">Explore the archives and discover the legacy of the FamiMart freezer — one scoop at a time.</p>
+
+        <a class="author-btn" href="about.html">👤 About the Author →</a>
+      <a class="author-btn map-btn" href="map.html">🗺️ Store Map →</a>
+      </div>
+
+      <!-- Mobile toggle -->
+      <button class="intro-toggle" id="introToggle" onclick="toggleIntro()">Read more ▼</button>
+    </div>
+
+    <!-- RIGHT: Timeline -->
+    <div class="timeline-column">
+
+      <!-- TOP PICKS -->
+      <div class="top-picks-section">
+        <div class="section-label">⭐⭐⭐⭐ Top Picks</div>
+        <div class="top-picks-strip" id="topPicksStrip"></div>
+      </div>
+
+      <!-- SEARCH + FILTER -->
+      <div class="controls-row">
+        <input class="search-input" id="searchInput" type="text" placeholder="🔍  Search flavors..." />
+        <div class="filter-btns" id="filterBtns">
+          <button class="filter-btn active" data-rating="0">All</button>
+          <button class="filter-btn" data-rating="4">⭐⭐⭐⭐</button>
+          <button class="filter-btn" data-rating="3">⭐⭐⭐</button>
+          <button class="filter-btn" data-rating="2">⭐⭐</button>
+          <button class="filter-btn" data-rating="1">⭐</button>
+        </div>
+      </div>
+
+      <!-- RESULTS COUNT -->
+      <div class="results-label" id="resultsLabel"></div>
+
+      <!-- TIMELINE -->
+      <div class="timeline" id="timeline"></div>
+
+    </div>
+
+  </main>
+
+  <!-- DETAIL PANEL (slide-in) -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="detail-panel" id="detailPanel">
+    <button class="close-btn" id="closeBtn">✕</button>
+    <div class="detail-content" id="detailContent"></div>
+  </aside>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    // Collapse intro by default on mobile
+    if (window.innerWidth <= 1100) {
+      document.getElementById("introBody").classList.add("collapsed");
+    }
+
+    function toggleIntro() {
+      const body = document.getElementById("introBody");
+      const btn = document.getElementById("introToggle");
+      if (body.classList.contains("collapsed")) {
+        body.classList.remove("collapsed");
+        btn.textContent = "Read less ▲";
+      } else {
+        body.classList.add("collapsed");
+        btn.textContent = "Read more ▼";
+      }
+    }
+  </script>
+</body>
+</html>
